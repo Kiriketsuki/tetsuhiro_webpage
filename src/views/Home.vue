@@ -102,21 +102,23 @@ const decodeTitle = (delay) => {
 // The title decodes once, the first time the welcome shows after the gate.
 let decodePending = false
 
-// Only the section in view shows, and only once the camera rests at its stop, so the words come
-// after the move and never over it. Before the scene reports (no WebGL, or still loading) the
-// section shows at once.
+// A long camera flight may continue behind the text after the viewport reaches its section.
 const { at } = useTravel()
+const settledViewport = ref(null)
+const onScrollEnd = () => {
+    const section = document.querySelector('.' + sections[active.value])
+    if (section && Math.abs(section.getBoundingClientRect().top) <= 2) settledViewport.value = active.value
+}
 const shownSection = computed(() => {
     const stop = waypoints[active.value]?.stop
-    return at.value === undefined || at.value === stop ? active.value : -1
+    return at.value === undefined || at.value === stop || settledViewport.value === active.value ? active.value : -1
 })
 
-// A section fades out fast as its move starts and fades in slower once the camera rests. On
-// mount the sections take their state at once, or every section flashed in before it hid.
 const showSection = (index, instant = false) => {
     sections.forEach((name, i) => {
         gsap.to(`.${name}`, {
             autoAlpha: i === index ? 1 : 0,
+            overwrite: 'auto',
             duration: instant ? 0 : duration(i === index ? 'reveal' : 'exit'),
         })
     })
@@ -131,6 +133,7 @@ const onKey = (e) => {
 
 // A new section ends the look-around. The nav and keys 1 to 5 still work in it.
 watch(active, () => {
+    settledViewport.value = null
     exploring.value = false
 })
 
@@ -187,6 +190,7 @@ onMounted(async () => {
         onUpdate: (self) => setActive(Math.round(self.progress * (sections.length - 1))),
     })
     if (touch) document.documentElement.classList.add('touch-snap')
+    document.addEventListener('scrollend', onScrollEnd)
     window.addEventListener('keydown', onKey)
 })
 
@@ -194,6 +198,7 @@ onBeforeUnmount(() => {
     trigger?.kill()
     exploring.value = false
     document.documentElement.classList.remove('touch-snap')
+    document.removeEventListener('scrollend', onScrollEnd)
     window.removeEventListener('keydown', onKey)
 })
 </script>

@@ -113,7 +113,7 @@ body:has(.explore-pad) .sky-overlay:not([hidden]) {
 }
 
 .sky-card.arrive {
-    animation: sky-card-in 0.35s ease-out;
+    animation: sky-card-in var(--reveal) var(--ease-fade);
 }
 
 @keyframes sky-card-in {
@@ -155,7 +155,7 @@ body:has(.explore-pad) .sky-overlay:not([hidden]) {
     inset: -5px;
     border-radius: 50%;
     background: radial-gradient(circle at 50% 0, var(--frame) 0 2px, transparent 2.5px);
-    animation: sky-orbit 9s linear infinite;
+    animation: sky-orbit var(--orbit) var(--ease-uniform) infinite;
 }
 
 @keyframes sky-orbit {

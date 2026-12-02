@@ -43,6 +43,7 @@
 </template>
 
 <script setup>
+import { duration, ease } from '../motion.js'
 import { computed, defineAsyncComponent, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -94,8 +95,8 @@ let trigger = null
 
 // The two words decode from noise once the gate is out of the way.
 const decodeTitle = (delay) => {
-    scramble(first.value, 1.4, { chars: 'lowerCase', delay, speed: 0.4 })
-    scramble(second.value, 1.1, { chars: 'lowerCase', delay: delay + 0.35, speed: 0.4 })
+    scramble(first.value, duration('titleLead'), { chars: 'lowerCase', delay, speed: 0.4 })
+    scramble(second.value, duration('title'), { chars: 'lowerCase', delay: delay + duration('reveal'), speed: 0.4 })
 }
 
 // The title decodes once, the first time the welcome shows after the gate.
@@ -116,7 +117,7 @@ const showSection = (index, instant = false) => {
     sections.forEach((name, i) => {
         gsap.to(`.${name}`, {
             autoAlpha: i === index ? 1 : 0,
-            duration: instant || reducedMotion.value ? 0 : i === index ? 0.6 : 0.35,
+            duration: instant ? 0 : duration(i === index ? 'reveal' : 'exit'),
         })
     })
 }
@@ -148,14 +149,14 @@ watch(entered, (value) => {
         showGate.value = true
         return
     }
-    gsap.fromTo('#home', { autoAlpha: 0 }, { autoAlpha: wordsHidden.value ? 0 : 1, duration: reducedMotion.value ? 0 : 1, delay: reducedMotion.value ? 0 : 0.6 })
+    gsap.fromTo('#home', { autoAlpha: 0 }, { autoAlpha: wordsHidden.value ? 0 : 1, duration: duration('scene'), ease: ease.reveal })
     decodePending = true
 })
 
 watch(wordsHidden, (value) => {
     gsap.to('#home', {
         autoAlpha: value ? 0 : 1,
-        duration: reducedMotion.value ? 0 : 0.4,
+        duration: duration('reveal'),
     })
 })
 
@@ -176,12 +177,12 @@ onMounted(async () => {
         trigger: '#home',
         start: 'top top',
         end: 'bottom bottom',
-        snap: touch
+        snap: touch || reducedMotion.value
             ? false
             : {
                   snapTo: 1 / (sections.length - 1),
-                  duration: { min: 0.2, max: 0.6 },
-                  ease: 'power1.inOut',
+                  duration: { min: duration('exit'), max: duration('scene') },
+                  ease: ease.snap,
               },
         onUpdate: (self) => setActive(Math.round(self.progress * (sections.length - 1))),
     })

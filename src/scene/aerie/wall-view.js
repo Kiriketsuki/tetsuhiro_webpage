@@ -1,3 +1,4 @@
+import { seconds, decelerate } from '../../motion.js'
 import * as THREE from 'three'
 
 // The camera of the evidence wall. The view state is a point on the cork plane at the screen centre
@@ -14,12 +15,10 @@ const BH = 0.5
 const SLACK = 0.04
 // The side view at the board edge, as a share of the camera distance (about 6 degrees).
 const TILT = 0.1
-const SECONDS = 0.8
 // The size of the biggest card, so the maximum zoom shows it at 60 percent of the short side.
 const CARD = [0.178, 0.106]
 
 const clamp = THREE.MathUtils.clamp
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 
 export function createView(reducedMotion) {
     let reduced = reducedMotion
@@ -72,8 +71,8 @@ export function createView(reducedMotion) {
     // Returns true while a move runs, so the loop keeps drawing.
     const step = (dt) => {
         if (!tween) return false
-        tween.t = Math.min(1, tween.t + dt / SECONDS)
-        const e = ease(tween.t)
+        tween.t = Math.min(1, tween.t + dt / seconds.scene)
+        const e = decelerate(tween.t)
         const { from, to } = tween
         state.x = from.x + (to.x - from.x) * e
         state.y = from.y + (to.y - from.y) * e

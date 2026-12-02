@@ -57,6 +57,7 @@
 </template>
 
 <script setup>
+import { duration, ease, curves, lanternFrames } from '../motion.js'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import gsap from 'gsap'
 import { useWaypoints } from '../composables/useWaypoints.js'
@@ -150,9 +151,6 @@ watch(progress, (value) => {
     plan()
 })
 
-// The time the art takes to leave: the lamp bloom, then the fade in index.html.
-const LEAVE_MS = { motion: 2000, still: 700 }
-
 // The hit area sits over the lantern in the art. The frames hang the lantern from 21% of the
 // art height down to the tassel near 93%, across the middle quarter of the width.
 const lampBox = ref(null)
@@ -172,15 +170,14 @@ const place = () => {
 let swinging = null
 const swing = (event) => {
     if (!art || entered.value) return
-    art.querySelector('.ga-flare').animate([{ opacity: 0 }, { opacity: 0.9, offset: 0.25 }, { opacity: 0 }], { duration: 1600, easing: 'ease-out' })
+    art.querySelector('.ga-flare').animate([{ opacity: 0 }, { opacity: 0.9, offset: 0.25 }, { opacity: 0 }], { duration: duration('scene') * 1000, easing: curves.fade })
     if (reducedMotion.value || swinging?.playState === 'running') return
     const box = event.currentTarget.getBoundingClientRect()
     // A positive turn swings the body left, about the hook. A key press has no clientX.
     const side = event.clientX && event.clientX < box.left + box.width / 2 ? -1 : 1
-    const turn = (deg) => ({ transform: `rotate(${side * deg}deg)` })
-    swinging = art.querySelector('.ga-nudge').animate([turn(0), turn(7), turn(-4.5), turn(2.6), turn(-1.2), turn(0.4), turn(0)], {
-        duration: 3200,
-        easing: 'ease-out',
+    swinging = art.querySelector('.ga-nudge').animate(lanternFrames(side), {
+        duration: duration('lantern') * 1000,
+        easing: curves.uniform,
     })
 }
 const onHover = (event) => {
@@ -207,7 +204,7 @@ watch(ready, async (value) => {
         await (visitLoaded ??= preloadVisit())
         await settled()
     }
-    await meter.finish()
+    await meter.finish({ instant: reducedMotion.value || Boolean(loadError.value) })
     full.value = true
 })
 
@@ -230,7 +227,7 @@ onMounted(() => {
         art.hidden = false
         // A visit that started on another page has not loaded the art files yet.
         if (!art.classList.contains('is-sharp')) art.load?.()
-        art.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reducedMotion.value ? 0 : 700 })
+        art.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration('scene') * 1000 })
     }
     place()
     window.addEventListener('resize', place)
@@ -258,13 +255,13 @@ const lift = () => {
     if (!full.value || entered.value) return
     entered.value = true
     art?.classList.add('is-open')
-    gsap.to(gate.value, { autoAlpha: 0, duration: reducedMotion.value ? 0.3 : 0.8, ease: 'power2.in' })
+    gsap.to(gate.value, { autoAlpha: 0, duration: duration('scene'), ease: ease.exit })
     setTimeout(
         () => {
             if (art) art.hidden = true
             emit('lifted')
         },
-        reducedMotion.value ? LEAVE_MS.still : LEAVE_MS.motion
+        duration('gateExit') * 1000
     )
 }
 </script>

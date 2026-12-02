@@ -65,7 +65,7 @@ const label = computed(() => String(props.number).padStart(2, '0'))
     padding: 0.65rem 0.5rem;
     border-bottom: 1px solid var(--color-line);
     color: var(--color-text-body);
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color var(--feedback), color var(--feedback);
 }
 
 /* The list page rows carry a blurb, so they get more air. The home card keeps

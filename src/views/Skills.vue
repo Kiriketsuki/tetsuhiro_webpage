@@ -49,7 +49,7 @@ const skillsOf = (id) => skills.filter((skill) => skill.branch === id)
 
 <style scoped>
 .arrive {
-    transition: opacity 0.6s ease;
+    transition: opacity var(--reveal) var(--ease-fade);
 }
 
 /* The page waits while the camera moves into the view, then fades in (useArrival). */
@@ -96,7 +96,7 @@ const skillsOf = (id) => skills.filter((skill) => skill.branch === id)
     letter-spacing: 0.12em;
     text-transform: uppercase;
     pointer-events: auto;
-    transition: background-color 0.2s;
+    transition: background-color var(--feedback);
 }
 
 .sky-arrow {

@@ -6,6 +6,7 @@
 </template>
 
 <script setup>
+import { duration } from './motion.js'
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import gsap from 'gsap'
@@ -38,7 +39,8 @@ watch(opacity, (value) => {
     if (value > 0) canvas.style.visibility = 'visible'
     gsap.to(canvas, {
         opacity: value,
-        duration: 0.6,
+        duration: duration('scene'),
+        overwrite: 'auto',
         onComplete: () => {
             if (value === 0) canvas.style.visibility = 'hidden'
         },

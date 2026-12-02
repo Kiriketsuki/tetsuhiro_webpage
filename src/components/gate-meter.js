@@ -1,3 +1,4 @@
+import { duration, meterSpring } from '../motion.js'
 // The gate meter: the load share the lantern shows. Name.vue feeds it the real share, and it
 // drives the art with Web Animations on transform and opacity only. The compositor runs those,
 // so the meter keeps moving while the main thread downloads, parses, builds or compiles.
@@ -21,14 +22,12 @@ const LEAD_S = 5
 const DRIFT_S = 90
 // The spring stiffness, 1/s. A larger value follows the goal more closely. The spring trails a
 // steady goal by 2 / STIFFNESS seconds.
-const STIFFNESS = 2.4
+const STIFFNESS = meterSpring
 // One plan covers this long. A new share or the refresh in Name.vue plans again long before.
 const HORIZON_S = 90
 // Keyframes per plan. They crowd at the start, where the speed changes most.
 const KEYS = 72
 const STEP_S = 1 / 240
-// The final run to 1, in milliseconds, longer from further back.
-const FINISH_MS = { base: 450, range: 900 }
 // The longest the run to 1 waits for a frame, in milliseconds.
 const FRAME_WAIT_MS = 250
 
@@ -76,8 +75,11 @@ function follow(from, speed, goalNow, real) {
 }
 
 // A cubic from the value and speed now to 1 at rest.
+const finishDuration = from => duration('exit') + duration('scene') * (1 - from)
+
 function finishCurve(from, speed) {
-    const duration = (FINISH_MS.base + FINISH_MS.range * (1 - from)) / 1000
+    const duration = finishDuration(from)
+    if (duration === 0) return { times: [0], values: [1] }
     const times = Array.from({ length: 25 }, (_, i) => (duration * i) / 24)
     const m = Math.max(0, speed) * duration
     let last = from
@@ -174,6 +176,10 @@ export function createGateMeter(tracks, probe = null) {
             if (done) return
             const time = now()
             const { value, speed, goal } = sample(plan, time)
+            if (!duration('reveal')) {
+                play({ start: time, times: [0], values: [Math.max(value, Math.min(CAP, real))] })
+                return
+            }
             play({ start: time, ...follow(value, speed, goal, real) })
         },
         // Runs to 1 and resolves when the meter shows it. Instant when nothing shows yet, as on a

@@ -127,7 +127,7 @@ watch(() => props.stop.id, focusHeading)
     letter-spacing: 0.1em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color var(--feedback);
 }
 
 .note-key:hover {

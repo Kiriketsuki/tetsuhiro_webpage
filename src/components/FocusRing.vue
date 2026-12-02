@@ -3,6 +3,7 @@
 </template>
 
 <script setup>
+import { pointerResponse } from '../motion.js'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 // A soft ring around the pointer that marks the lens's second focal point (grade-pass.js). The
@@ -11,15 +12,13 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 // follows with a short lag and tightens when the pointer rests, like an autofocus bracket.
 const props = defineProps({ active: { type: Boolean, default: true } })
 
-// The ring lags the pointer by this time constant, in seconds.
-const LAG = 0.06
 // The pointer rests this long, in milliseconds, before the ring tightens.
 const REST_MS = 200
 // The ring hides over anything you can click and over the text panels.
 const BUSY = 'a, button, input, textarea, select, label, [role="button"], .frame, #navbar'
 
 const enabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
 const ring = ref(null)
 const visible = ref(false)
 const rest = ref(false)
@@ -30,7 +29,7 @@ let last = 0
 let restTimer = 0
 
 const step = (now) => {
-    const k = reduced ? 1 : 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) / LAG)
+    const k = reduced.matches ? 1 : 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) / pointerResponse)
     last = now
     shown.x += (pointer.x - shown.x) * k
     shown.y += (pointer.y - shown.y) * k
@@ -84,7 +83,7 @@ onBeforeUnmount(() => {
     pointer-events: none;
     opacity: calc(0.5 * var(--aerie-lens, 0));
     scale: 1;
-    transition: scale 300ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease-out;
+    transition: scale var(--reveal) var(--ease-fade), opacity var(--reveal) var(--ease-fade);
     will-change: translate;
 }
 
@@ -99,7 +98,7 @@ onBeforeUnmount(() => {
 
 @media (prefers-reduced-motion: reduce) {
     .focus-ring {
-        transition: opacity 150ms linear;
+        transition: none;
     }
 
     .focus-ring.rest {

@@ -142,7 +142,7 @@
         font-weight: 600;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        transition: color 0.2s;
+        transition: color var(--feedback);
     }
 
     .action::before {
@@ -162,7 +162,7 @@
         height: 1em;
         vertical-align: -0.12em;
         background: currentColor;
-        mask: url('../icons/build/forward.svg') center / contain no-repeat;
+        mask: url('../icons/build/forward.svg?no-inline') center / contain no-repeat;
     }
 
     .action:hover {
@@ -179,7 +179,7 @@
     .text-link {
         color: var(--color-action-text);
         border-bottom: 1px solid transparent;
-        transition: border-color 0.2s;
+        transition: border-color var(--feedback);
     }
 
     .text-link:hover,
@@ -234,16 +234,23 @@
     background-color: currentColor;
     mask: var(--ki-image) center / contain no-repeat;
 }
-.ki-alert { --ki-image: url('../icons/build/alert.svg'); }
-.ki-back { --ki-image: url('../icons/build/back.svg'); }
-.ki-close { --ki-image: url('../icons/build/close.svg'); }
-.ki-enter { --ki-image: url('../icons/build/enter.svg'); }
-.ki-external { --ki-image: url('../icons/build/external.svg'); }
-.ki-folder { --ki-image: url('../icons/build/folder.svg'); }
-.ki-forward { --ki-image: url('../icons/build/forward.svg'); }
-.ki-lantern { --ki-image: url('../icons/build/lantern.svg'); }
-.ki-mail { --ki-image: url('../icons/build/mail.svg'); }
-.ki-next { --ki-image: url('../icons/build/next.svg'); }
-.ki-previous { --ki-image: url('../icons/build/previous.svg'); }
-.ki-star { --ki-image: url('../icons/build/star.svg'); }
-.ki-trail { --ki-image: url('../icons/build/trail.svg'); }
+.ki-alert { --ki-image: url('../icons/build/alert.svg?no-inline'); }
+.ki-back { --ki-image: url('../icons/build/back.svg?no-inline'); }
+.ki-close { --ki-image: url('../icons/build/close.svg?no-inline'); }
+.ki-enter { --ki-image: url('../icons/build/enter.svg?no-inline'); }
+.ki-external { --ki-image: url('../icons/build/external.svg?no-inline'); }
+.ki-folder { --ki-image: url('../icons/build/folder.svg?no-inline'); }
+.ki-forward { --ki-image: url('../icons/build/forward.svg?no-inline'); }
+.ki-lantern { --ki-image: url('../icons/build/lantern.svg?no-inline'); }
+.ki-mail { --ki-image: url('../icons/build/mail.svg?no-inline'); }
+.ki-next { --ki-image: url('../icons/build/next.svg?no-inline'); }
+.ki-previous { --ki-image: url('../icons/build/previous.svg?no-inline'); }
+.ki-star { --ki-image: url('../icons/build/star.svg?no-inline'); }
+.ki-trail { --ki-image: url('../icons/build/trail.svg?no-inline'); }
+@media (prefers-reduced-motion: no-preference) {
+    :is(button, a) .ki { transition: transform var(--feedback) var(--ease-fade); }
+    @media (hover: hover) {
+        :is(button, a):hover .ki { transform: translateY(-1px); }
+    }
+    :is(button, a):active .ki { transform: scale(.94); }
+}

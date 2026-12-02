@@ -33,6 +33,7 @@
 </template>
 
 <script setup>
+import { duration } from '../motion.js'
 import { branches, skills } from '../data/skills.js'
 import { sideOf, useWaypoints } from '../composables/useWaypoints.js'
 
@@ -41,7 +42,7 @@ const { reducedMotion } = useWaypoints()
 // A press throws a little star dust in the constellation colours, then opens the sky once
 // the dust has flown. Reduced motion and a new-tab click go straight through.
 const DUST = ['--color-teal', '--color-violet', '--color-amber', '--color-rose', '--color-moss', '--color-sand']
-const DUST_MS = 380
+
 
 function launch(e, navigate) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
@@ -64,7 +65,7 @@ function launch(e, navigate) {
         mote.addEventListener('animationend', () => mote.remove())
         link.append(mote)
     })
-    setTimeout(navigate, DUST_MS)
+    setTimeout(navigate, duration('exit') * 1000)
 }
 
 const names = (id) =>
@@ -94,7 +95,7 @@ const names = (id) =>
     line-height: 1;
     text-shadow: 0 0 0.5rem var(--star), 0 0 0.15rem #fff;
     pointer-events: none;
-    animation: twinkle 2.6s ease-in-out infinite;
+    animation: twinkle var(--twinkle) var(--ease-cycle) infinite;
 }
 
 .twinkle:nth-of-type(2) {
@@ -108,7 +109,7 @@ const names = (id) =>
     top: -0.95rem;
     right: 2.4rem;
     font-size: 0.6rem;
-    animation-delay: -0.9s;
+    animation-delay: var(--phaseA);
 }
 
 .twinkle:nth-of-type(4) {
@@ -116,7 +117,7 @@ const names = (id) =>
     right: -1.2rem;
     bottom: 0;
     font-size: 0.7rem;
-    animation-delay: -1.7s;
+    animation-delay: var(--phaseB);
 }
 
 .twinkle:nth-of-type(5) {
@@ -124,7 +125,7 @@ const names = (id) =>
     top: -0.65rem;
     left: 42%;
     font-size: 0.5rem;
-    animation-delay: -0.4s;
+    animation-delay: var(--phaseC);
 }
 
 .twinkle:nth-of-type(6) {
@@ -132,7 +133,7 @@ const names = (id) =>
     bottom: -0.55rem;
     left: 28%;
     font-size: 0.45rem;
-    animation-delay: -2.1s;
+    animation-delay: var(--phaseD);
 }
 
 @keyframes twinkle {
@@ -149,7 +150,7 @@ const names = (id) =>
 
 .stellar:hover .twinkle,
 .stellar:focus-visible .twinkle {
-    animation-duration: 0.9s;
+    animation-duration: var(--glint);
 }
 
 .stellar :deep(.dust) {
@@ -161,7 +162,7 @@ const names = (id) =>
     background: var(--c);
     box-shadow: 0 0 8px var(--c), 0 0 2px #fff;
     pointer-events: none;
-    animation: dust 0.55s ease-out forwards;
+    animation: dust var(--scene) var(--ease-fade) forwards;
 }
 
 @keyframes dust {

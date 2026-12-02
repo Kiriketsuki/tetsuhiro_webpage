@@ -79,7 +79,7 @@
     text-align: center;
     text-transform: uppercase;
     text-shadow: 1px 1px 0 var(--color-bg-base);
-    transition: opacity 0.8s;
+    transition: opacity var(--scene);
 }
 
 .walk-hint-gone {

@@ -186,7 +186,7 @@ html.prop-hover body {
     white-space: nowrap;
     opacity: 0;
     transform: translate(-50%, calc(-100% - 0.9rem));
-    transition: opacity 0.2s;
+    transition: opacity var(--feedback);
     pointer-events: none;
 }
 

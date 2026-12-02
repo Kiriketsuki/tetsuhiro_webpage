@@ -1,3 +1,4 @@
+import { pointerResponse } from '../../motion.js'
 import * as THREE from 'three'
 import kitUrl from '../../assets/models/corkboard_kit.glb?url'
 import { BOARD_SCALE, GROUPS, LIST_ID, PINS, STRINGS, labelId } from '../../data/wall.js'
@@ -130,7 +131,7 @@ export async function createWall({ loaders, small, reducedMotion, anisotropy, pi
         let changed = false
         for (const item of items.values()) {
             if (item.lift === item.target) continue
-            const next = reduced ? item.target : item.lift + (item.target - item.lift) * Math.min(1, dt * 10)
+            const next = reduced ? item.target : item.lift + (item.target - item.lift) * -Math.expm1(-dt / pointerResponse)
             item.lift = Math.abs(next - item.target) < 2e-4 ? item.target : next
             item.group.position.z = item.base + item.lift
             item.group.scale.setScalar(1 + item.lift * 2)

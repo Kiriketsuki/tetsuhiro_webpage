@@ -161,7 +161,7 @@ const rows = (project) => [
     backdrop-filter: blur(8px);
     box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.55);
     transform-origin: 90% 55%;
-    animation: sheet-off-board 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: sheet-off-board var(--reveal) var(--ease-enter) both;
 }
 
 .list-sheet:focus {

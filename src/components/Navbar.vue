@@ -87,13 +87,13 @@ const greet = async () => {
     opacity: 0;
     visibility: hidden;
     /* Only a fade, with no movement, so reduced motion needs no override. */
-    transition: opacity 0.8s 0.6s, visibility 0s 1.4s;
+    transition: opacity var(--reveal), visibility 0s var(--reveal);
 }
 
 .nav-strip.shown {
     opacity: 1;
     visibility: visible;
-    transition-delay: 0.6s, 0s;
+    transition-delay: 0s;
 }
 
 /* The brass rim is one evenodd polygon: the octagon, then the same octagon 1px inside it.
@@ -144,7 +144,7 @@ const greet = async () => {
     font-family: var(--font-label);
     font-size: 0.64rem;
     text-transform: uppercase;
-    transition: color 0.2s, border-color 0.2s;
+    transition: color var(--feedback), border-color var(--feedback);
 }
 
 .number {

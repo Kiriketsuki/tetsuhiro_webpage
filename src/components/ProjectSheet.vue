@@ -70,7 +70,7 @@ watch(() => props.id, arrive)
     box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
     color: var(--ink);
     font: 0.95rem/1.55 var(--font-body);
-    animation: sheet-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: sheet-in var(--reveal) var(--ease-enter);
 }
 
 @keyframes sheet-in {

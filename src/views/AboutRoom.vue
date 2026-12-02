@@ -136,7 +136,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 <style scoped>
 .about-room {
-    transition: opacity 0.6s ease;
+    transition: opacity var(--reveal) var(--ease-fade);
 }
 
 /* The page waits while the camera moves into the view, then fades in (useArrival). */
@@ -192,7 +192,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     font: 600 0.75rem/1 var(--font-label);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    transition: background-color 0.2s;
+    transition: background-color var(--feedback);
 }
 
 .room-back:hover {
@@ -233,8 +233,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     background: var(--color-text-faint);
     content: '';
     transition:
-        transform 0.2s,
-        background-color 0.2s;
+        transform var(--feedback),
+        background-color var(--feedback);
 }
 
 .room-dot.seen::before {

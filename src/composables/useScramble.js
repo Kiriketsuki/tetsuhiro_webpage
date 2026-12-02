@@ -1,3 +1,4 @@
+import { duration as motionDuration } from '../motion.js'
 import gsap from 'gsap'
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
 
@@ -9,7 +10,7 @@ const CHARS = 'upperCase'
 // The nav uses the uppercase default. The hero title passes lowerCase, so the
 // serif words decode from letters that look like them.
 export function useScramble() {
-    const scramble = (el, duration = 0.6, { chars = CHARS, delay = 0, speed = 0.6 } = {}) => {
+    const scramble = (el, duration = motionDuration('reveal'), { chars = CHARS, delay = 0, speed = 0.6 } = {}) => {
         if (!el) return
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const text = el.dataset.label || el.textContent

@@ -61,7 +61,7 @@
       }
       #gate-art.is-open {
         opacity: 0;
-        transition: opacity 1s 0.9s;
+        transition: opacity var(--gateFade) var(--gateDelay);
       }
       #gate-art > *,
       .ga-art > * {
@@ -73,10 +73,10 @@
         width: 2px;
         height: 2px;
         border-radius: 50%;
-        animation: ga-twinkle 4s ease-in-out infinite;
+        animation: ga-twinkle var(--shimmer) var(--ease-cycle) infinite;
       }
       .ga-star.b {
-        animation-delay: -2s;
+        animation-delay: var(--skyPhase);
       }
       .ga-star.far {
         width: 1px;
@@ -98,10 +98,10 @@
         height: 100%;
       }
       .ga-clouds {
-        animation: ga-drift 60s linear infinite alternate;
+        animation: ga-drift var(--drift) var(--ease-uniform) infinite alternate;
       }
       .ga-islets {
-        animation: ga-bob 9s ease-in-out infinite alternate;
+        animation: ga-bob var(--orbit) var(--ease-cycle) infinite alternate;
       }
       /* The frames keep a 1024 by 784 shape. The lantern hook sits at 50% 21.5%, the middle of the
          paper at 50% 55.9%. */
@@ -126,7 +126,7 @@
       }
       #gate-art.is-sharp .ga-first {
         opacity: 0;
-        transition: opacity 0s 0.6s;
+        transition: opacity 0s var(--artDelay);
       }
       /* The sharp layers fade in over the soft copy when their files decode: the unlit set at
          once (is-sharp), then the lit lamp (is-lamp) and the autumn branch (is-autumn) each on
@@ -137,11 +137,11 @@
       .ga-lamp,
       .ga-autumn-in {
         opacity: 0;
-        transition: opacity 0.5s;
+        transition: opacity var(--artReveal);
       }
       .ga-lamp,
       .ga-autumn-in {
-        transition-duration: 1.2s;
+        transition-duration: var(--lantern);
       }
       #gate-art.is-sharp .ga-sharp,
       #gate-art.is-lamp .ga-lamp,
@@ -190,7 +190,7 @@
       .ga-autumn.a0 {
         -webkit-mask: linear-gradient(90deg, #000 10%, transparent 45%);
         mask: linear-gradient(90deg, #000 10%, transparent 45%);
-        animation: ga-dawn-autumn 24s linear forwards;
+        animation: ga-dawn-autumn var(--dawn) var(--ease-uniform) forwards;
       }
       .ga-autumn.a1 {
         -webkit-mask: linear-gradient(90deg, #000 35%, transparent 70%);
@@ -221,7 +221,7 @@
       }
       .ga-lit {
         opacity: 0;
-        animation: ga-dawn-lit 24s linear forwards;
+        animation: ga-dawn-lit var(--dawn) var(--ease-uniform) forwards;
       }
       .ga-glow {
         left: 50%;
@@ -230,7 +230,7 @@
         aspect-ratio: 1;
         transform: translate(-50%, -50%);
         opacity: 0;
-        animation: ga-dawn-lit 24s linear forwards;
+        animation: ga-dawn-lit var(--dawn) var(--ease-uniform) forwards;
       }
       .ga-glow::before {
         content: '';
@@ -238,7 +238,7 @@
         inset: 0;
         border-radius: 50%;
         background: radial-gradient(closest-side, #ffb04d55, #ff8a3a1f 45%, transparent);
-        animation: ga-flicker 3.1s ease-in-out infinite;
+        animation: ga-flicker var(--flicker) var(--ease-cycle) infinite;
       }
       .ga-flare,
       .ga-bloom {
@@ -258,7 +258,7 @@
         background: radial-gradient(closest-side, #ffd28a, #ffb04dcc 35%, #ff8a3a55 60%, transparent);
       }
       .is-open .ga-bloom {
-        animation: ga-bloom 1.5s cubic-bezier(0.35, 0, 0.6, 1) forwards;
+        animation: ga-bloom var(--bloom) var(--ease-bloom) forwards;
       }
       .ga-leaf {
         left: var(--x);
@@ -278,17 +278,17 @@
         opacity: 0;
       }
       .is-lit .ga-drift {
-        animation: ga-drift var(--t) linear var(--d) infinite;
+        animation: ga-drift var(--t) var(--ease-uniform) var(--d) infinite;
       }
       .is-open .ga-drift {
         display: none;
       }
       .is-open .ga-leaf {
-        animation: ga-fall 3.6s cubic-bezier(0.4, 0, 0.7, 1) var(--d) both;
+        animation: ga-fall var(--fall) var(--ease-fall) var(--d) both;
       }
       .is-open .ga-fades {
         opacity: 0;
-        transition: opacity 1.2s 0.5s;
+        transition: opacity var(--lantern) var(--artReveal);
       }
       /* The dawn: before the bundle arrives, the lamp warms to share 0.16 on its own, slower
          and slower. gate-meter.js reads these keyframes and goes on from the value they show,
@@ -363,7 +363,7 @@
           transition: none !important;
         }
         #gate-art.is-open {
-          transition: opacity 0.6s;
+          transition: none;
         }
       }
       /* The gate dialog from Name.vue: a title screen lit from below by the lantern. */
@@ -400,7 +400,7 @@
         left: 1.5rem;
         text-align: center;
         transform-origin: 50% 0;
-        transition: transform 1.6s cubic-bezier(0.6, 0, 0.3, 1);
+        transition: transform var(--nudge) var(--ease-nudge);
       }
       .ga-heading {
         position: relative;
@@ -485,7 +485,7 @@
       .gate-readout > span {
         grid-area: 1 / 1;
         white-space: nowrap;
-        transition: opacity 0.4s;
+        transition: opacity var(--reveal);
       }
       .gate-readout > .is-off {
         opacity: 0;
@@ -551,7 +551,7 @@
         text-transform: uppercase;
         color: #fcc96a;
         cursor: pointer;
-        transition: color 0.2s;
+        transition: color var(--feedback);
       }
       .gate-enter::before,
       .gate-enter::after {
@@ -576,7 +576,7 @@
       }
       .gate-enter .ki {
         width: 1rem;
-        animation: gate-nudge 1.6s ease-in-out infinite;
+        animation: gate-nudge var(--nudge) var(--ease-cycle) infinite;
       }
       .gate-enter:hover,
       .gate-enter:focus-visible {
@@ -605,7 +605,7 @@
       /* The way in shows with the lit line, at once. */
       .gate.is-ready .gate-enter,
       .gate.is-ready .gate-hint {
-        animation: gate-in 0.5s backwards;
+        animation: gate-in var(--artReveal) backwards;
       }
       @keyframes gate-in {
         from { opacity: 0; transform: translateY(8px); }

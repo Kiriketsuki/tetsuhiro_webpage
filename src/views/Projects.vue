@@ -274,7 +274,7 @@ onBeforeUnmount(() => {
 <style scoped>
 /* The page waits while the camera flies in and the wall lamp warms, then fades in. */
 .wall-page {
-    transition: opacity 0.6s ease, visibility 0s;
+    transition: opacity var(--reveal) var(--ease-fade), visibility 0s;
 }
 
 .wall-page.settling {

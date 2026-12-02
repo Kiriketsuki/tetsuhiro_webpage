@@ -1,3 +1,4 @@
+import { duration } from './motion.js'
 import { watch } from 'vue'
 import gsap from 'gsap'
 import { useWaypoints } from './composables/useWaypoints.js'
@@ -50,7 +51,7 @@ function crossfade() {
     still.style.cssText = `visibility:visible;opacity:${getComputedStyle(canvas).opacity}`
     still.getContext('2d').drawImage(canvas, 0, 0)
     canvas.after(still)
-    gsap.to(still, { opacity: 0, duration: 0.6, onComplete: () => still.remove() })
+    gsap.to(still, { opacity: 0, duration: duration('scene'), onComplete: () => still.remove() })
 }
 
 // The telescope eyepiece: the camera flies up to the eyepiece, an iris closes, and it opens
@@ -229,7 +230,7 @@ function boot() {
     // the move home from the room the visitor is in.
     watch(entered, (value) => {
         manager.setAmbientFps(ambientFps())
-        if (route === 'Home') manager.goTo(currentStop(), { duration: value ? 2.4 : 0 })
+        if (route === 'Home') manager.goTo(currentStop(), { duration: value ? duration('gateFlight') : 0 })
     })
     // During a jump the camera waits for the target section, then takes one move there.
     watch(active, (index) => {

@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
+import { seconds, curves } from './src/motion.js'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -116,7 +117,16 @@ const preloadGateFonts = () => ({
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [vue(), tailwindcss(), stripShaderComments(), deferShellCss(), preloadGateFonts()],
+    plugins: [{
+        name: 'motion-tokens',
+        transformIndexHtml() {
+            const vars = reduced => Object.entries(seconds)
+                .map(([name, value]) => `--${name}:${reduced ? 0 : value}s`).join(';')
+            const easing = Object.entries(curves).map(([name, value]) => `--ease-${name}:${value}`).join(';')
+            const css = `:root{${vars(false)};${easing}}@media(prefers-reduced-motion:reduce){:root{${vars(true)}}}`
+            return [{ tag: 'style', children: css, injectTo: 'head-prepend' }]
+        },
+    }, vue(), tailwindcss(), stripShaderComments(), deferShellCss(), preloadGateFonts()],
     // The look worker is its own bundle, so it needs the shader comment strip of its own.
     worker: { plugins: () => [stripShaderComments()] },
     build: {

@@ -249,7 +249,7 @@ watch(() => props.id, arrive)
     box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 0.55);
     color: var(--ink);
     font: 0.95rem/1.55 var(--font-body);
-    animation: case-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: case-in var(--reveal) var(--ease-enter);
 }
 
 @keyframes case-in {
@@ -340,7 +340,7 @@ watch(() => props.id, arrive)
     min-height: 0;
     flex: 1;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    animation: case-flip 0.32s ease;
+    animation: case-flip var(--reveal) var(--ease-standard);
 }
 
 @keyframes case-flip {

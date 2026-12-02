@@ -1,3 +1,4 @@
+import { seconds, decelerate } from '../../motion.js'
 import * as THREE from 'three'
 import { skills, branches, branchOf, PALETTE } from '../../data/skills.js'
 import { createNebula } from './skill-nebula.js'
@@ -20,7 +21,6 @@ const RADIUS = 100
 const FOV = 50
 const VIEW_ELEVATION = { wide: 23, tall: 28 }
 const REVEAL_SECONDS = 4.5
-const FOCUS_SECONDS = 0.9
 const LOOK_LIMIT = { x: 0.75, y: 0.5 }
 // The pan turns the nebula and its stars by only this part of the camera turn, so
 // they read as far behind the constellations.
@@ -525,8 +525,8 @@ export function createConstellation({ pixelRatio = 1, small = false, canvas = nu
         if (instant) step(0)
     }
     const step = (delta) => {
-        tween.t = Math.min(1, tween.t + delta / FOCUS_SECONDS)
-        const k = THREE.MathUtils.smoothstep(tween.t, 0, 1)
+        tween.t = Math.min(1, tween.t + delta / seconds.scene)
+        const k = decelerate(tween.t)
         ;['x', 'y', 'fov'].forEach((key) => {
             look[key] = THREE.MathUtils.lerp(tween.from[key], tween.to[key], k)
         })

@@ -4,7 +4,7 @@ Ten class-triggered reveals per condition on the live 404 route with the site ca
 
 | Build | Viewport | CPU slowdown | First change (ms) | Settled (ms) | Frame callbacks/s | Long tasks | Layout shift |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Baseline | Desktop | 1 | 600.0 [600.0–600.0] | 1400.0 [1400.0–1400.0] | 180.0 [180.0–180.0] | 5 | 0 |
-| Baseline | Phone | 4 | 603.7 [600.0–605.5] | 1400.0 [1399.9–1400.0] | 180.0 [180.0–180.0] | 19 | 0 |
-| Candidate | Desktop | 1 | 5.5 [5.5–5.6] | 244.5 [244.4–244.5] | 180.0 [161.1–180.0] | 1 | 0 |
-| Candidate | Phone | 4 | 5.5 [5.4–9.2] | 245.0 [244.4–295.7] | 113.1 [89.1–179.9] | 18 | 0 |
+| Baseline | Desktop | 1 | 602.8 [599.9–605.5] | 1399.9 [1399.9–1400.0] | 180.0 [180.0–180.0] | 3 | 0 |
+| Baseline | Phone | 4 | 600.0 [600.0–604.1] | 1400.0 [1399.9–1400.1] | 180.0 [180.0–180.0] | 19 | 0 |
+| Candidate | Desktop | 1 | 5.5 [5.5–5.6] | 244.4 [244.4–244.4] | 180.0 [167.4–180.1] | 1 | 0 |
+| Candidate | Phone | 4 | 5.5 [5.4–6.3] | 244.5 [244.3–258.2] | 110.9 [99.0–180.0] | 20 | 0 |

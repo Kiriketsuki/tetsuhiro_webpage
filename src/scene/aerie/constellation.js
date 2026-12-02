@@ -613,13 +613,20 @@ export function createConstellation({ pixelRatio = 1, small = false, canvas = nu
         return true
     }
     // dx and dy are screen pixels. A drag turns the view a little, inside fixed limits.
+    const interruptFlight = () => {
+        if (!tween) return
+        uniforms.uDim.value = tween.to.dim
+        tween = null
+    }
     const pan = (dx, dy) => {
+        interruptFlight()
         const perPixel = rad(look.fov) / window.innerHeight
         look.x = THREE.MathUtils.clamp(look.x - dx * perPixel, -LOOK_LIMIT.x, LOOK_LIMIT.x)
         look.y = THREE.MathUtils.clamp(look.y + dy * perPixel, -LOOK_LIMIT.y, LOOK_LIMIT.y)
         aim()
     }
     const zoom = (factor) => {
+        interruptFlight()
         look.fov = THREE.MathUtils.clamp(look.fov / factor, baseFov * 0.3, baseFov * 1.25)
         aim()
     }

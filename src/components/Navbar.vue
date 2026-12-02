@@ -58,10 +58,7 @@ const greet = async () => {
             </li>
             <li>
                 <button type="button" class="nav-item" aria-label="Back to the lantern" title="Back to the lantern" @click="greet">
-                    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 1.5v2.8M9.2 4.3h5.6M12 19.7v2.8" />
-                        <path d="M9 5.6C5.2 8 5.2 16 9 18.4h6c3.8-2.4 3.8-10.4 0-12.8Z" />
-                    </svg>
+                    <span class="ki ki-lantern mark" aria-hidden="true"></span>
                 </button>
             </li>
         </ul>
@@ -158,10 +155,7 @@ const greet = async () => {
 .mark {
     width: 0.8rem;
     height: 0.8rem;
-    fill: none;
-    stroke: var(--color-sand);
-    stroke-width: 1.4;
-    stroke-linejoin: round;
+    color: var(--color-sand);
 }
 
 @media (min-width: 640px) {

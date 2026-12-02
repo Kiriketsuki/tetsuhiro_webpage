@@ -25,7 +25,7 @@
                 </template>
             </dl>
 
-            <a href="mailto:limzh.jovian@gmail.com" class="action">Send an email</a>
+            <a href="mailto:limzh.jovian@gmail.com" class="action"><span class="ki ki-mail" aria-hidden="true"></span> Send an email</a>
             <p class="font-body text-sm italic text-text-body">
                 That is the end of the walk. Stay by the fire for a while: the city down there
                 keeps its lights on all night.

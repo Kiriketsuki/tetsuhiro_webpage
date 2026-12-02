@@ -27,7 +27,7 @@ watch(() => props.id, arrive)
 
 <template>
     <section ref="sheet" class="sheet" role="dialog" aria-labelledby="sheet-title" @pointerdown.stop @wheel.stop>
-        <button type="button" class="sheet-close" aria-label="Close" @click="emit('close')">&times;</button>
+        <button type="button" class="sheet-close" aria-label="Close" @click="emit('close')"><span class="ki ki-close" aria-hidden="true"></span></button>
         <p class="sheet-meta">{{ [project.year, project.role].filter(Boolean).join(' / ') }}</p>
         <h2 id="sheet-title" ref="title" class="sheet-title" tabindex="-1">{{ project.title }}</h2>
         <img v-if="project.cover" class="sheet-cover" :src="project.cover" :alt="project.coverAlt ?? ''" decoding="async" />

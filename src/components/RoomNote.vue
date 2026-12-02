@@ -43,15 +43,15 @@ watch(() => props.stop.id, focusHeading)
                 <li><router-link to="/projects" class="note-key">See my projects</router-link></li>
             </ul>
             <div class="note-steps">
-                <button type="button" class="note-quiet" @click="$emit('prev')"><span aria-hidden="true">&larr;</span> Back</button>
+                <button type="button" class="note-quiet" @click="$emit('prev')"><span aria-hidden="true"><span class="ki ki-back" aria-hidden="true"></span></span> Back</button>
                 <button type="button" class="note-quiet" @click="$emit('restart')">Start the tour again</button>
             </div>
         </template>
         <div v-else class="note-steps">
             <button type="button" class="note-key primary" @click="$emit('next')">
-                Next: {{ stop.next }} <span aria-hidden="true">&rarr;</span>
+                Next: {{ stop.next }} <span aria-hidden="true"><span class="ki ki-forward" aria-hidden="true"></span></span>
             </button>
-            <button v-if="index > 0" type="button" class="note-quiet" @click="$emit('prev')"><span aria-hidden="true">&larr;</span> Back</button>
+            <button v-if="index > 0" type="button" class="note-quiet" @click="$emit('prev')"><span aria-hidden="true"><span class="ki ki-back" aria-hidden="true"></span></span> Back</button>
             <button v-if="index < count - 2" type="button" class="note-quiet" @click="$emit('skip')">Skip to the end</button>
         </div>
     </article>

@@ -1,3 +1,4 @@
+import closeIcon from '../../../icons/build/close.svg?raw'
 // The detail sheet for one pin in the wall lab: what it is, the stack, the screenshots and a
 // link out. A wide screen shows it as a paper sheet on the right. A phone shows it as a sheet
 // from the bottom. It is plain HTML, so the text stays sharp at every zoom.
@@ -57,7 +58,8 @@ export function createDetail({ onClose }) {
         const gallery = (page?.gallery ?? []).filter((shot) => shot.src).slice(0, 3)
         const links = page?.links?.length ? page.links : pin.link ? [{ label: 'Visit', href: pin.link }] : []
         const title = el('h2', { id: 'wall-detail-title', textContent: pin.title, tabIndex: -1 })
-        const closeButton = el('button', { className: 'close', type: 'button', textContent: '×' })
+        const closeButton = el('button', { className: 'close', type: 'button' })
+        closeButton.innerHTML = closeIcon
         closeButton.setAttribute('aria-label', 'Close')
         closeButton.addEventListener('click', close)
         sheet.replaceChildren(

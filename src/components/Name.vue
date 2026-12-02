@@ -30,7 +30,7 @@
                 <!-- One live line carries the state for screen readers. The lines on screen share
                      one cell and only fade, which a screen reader does not announce. -->
                 <span class="sr-only" aria-live="polite">{{ loadError || (full ? 'the lamps are lit' : 'lighting the lamps') }}</span>
-                <span v-if="loadError" aria-hidden="true">{{ loadError }}</span>
+                <span v-if="loadError" aria-hidden="true"><span class="ki ki-alert" aria-hidden="true"></span> {{ loadError }}</span>
                 <template v-else>
                     <span :class="{ 'is-off': full }" aria-hidden="true">
                         lighting the lamps
@@ -49,9 +49,7 @@
                 @click="lift"
             >
                 enter the aerie
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+                <span class="ki ki-enter" aria-hidden="true"></span>
             </button>
             <p class="gate-hint" aria-hidden="true">or press enter</p>
         </div>

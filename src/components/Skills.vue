@@ -25,7 +25,7 @@
             <router-link v-slot="{ href, navigate }" to="/skills" custom>
                 <a :href="href" class="action stellar" @click="launch($event, navigate)">
                     <span class="stellar-text">Plot my stellar skills</span>
-                    <span v-for="n in 5" :key="n" class="twinkle" aria-hidden="true">&#x2726;</span>
+                    <span v-for="n in 5" :key="n" class="twinkle" aria-hidden="true"><span class="ki ki-star" aria-hidden="true"></span></span>
                 </a>
             </router-link>
         </article>

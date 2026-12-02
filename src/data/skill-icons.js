@@ -26,7 +26,6 @@ import { branchOf, PALETTE } from './skills.js'
 // The skill logos for the /skills tree. Only that route imports this file, so the
 // logos stay out of the shell. Logos are simple-icons (CC0). simple-icons has no gRPC
 // or agent logo, so those two skills show a plain four-point star.
-const STAR = { path: 'M12 1.5l2.6 7.9 7.9 2.6-7.9 2.6-2.6 7.9-2.6-7.9L1.5 12l7.9-2.6z', hex: 'e8c089' }
 
 const ICONS = {
     javascript: siJavascript,
@@ -52,7 +51,7 @@ const ICONS = {
     mcp: siModelcontextprotocol,
 }
 
-export const iconOf = (skill) => ICONS[skill.id] ?? STAR
+export const iconOf = (skill) => ICONS[skill.id]
 
 const channel = (hex, i) => {
     const value = parseInt(hex.slice(i, i + 2), 16) / 255
@@ -70,7 +69,7 @@ const contrast = (a, b) => {
 const LOGO_CONTRAST = 4
 
 export function logoColor(skill) {
-    const brand = `#${iconOf(skill).hex}`
+    const brand = `#${iconOf(skill)?.hex ?? 'e8c089'}`
     if (contrast(brand, PALETTE.raised) >= LOGO_CONTRAST) return brand
     return PALETTE[branchOf(skill)?.color] ?? PALETTE.ink
 }

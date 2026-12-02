@@ -40,7 +40,7 @@ const label = computed(() => String(props.number).padStart(2, '0'))
         >
             <span class="index-number">{{ label }}</span>
             <span class="index-title">{{ project.title }}</span>
-            <span class="index-mark" aria-hidden="true">{{ tag === 'div' ? '' : tag === 'a' ? '↗' : '→' }}</span>
+            <span class="index-mark" aria-hidden="true"><span v-if="tag !== 'div'" class="ki" :class="tag === 'a' ? 'ki-external' : 'ki-forward'"></span></span>
             <span class="index-meta">
                 <span class="index-stack">{{ project.stack }}</span>
                 <span class="index-year">{{ project.year }}</span>

@@ -13,7 +13,7 @@
 
         <header class="room-head">
             <router-link :to="AERIE" class="room-back">
-                <span aria-hidden="true" class="room-arrow">&larr;</span>
+                <span aria-hidden="true" class="room-arrow"><span class="ki ki-back" aria-hidden="true"></span></span>
                 <span>Back to the aerie</span>
             </router-link>
             <nav v-if="live" class="room-dots" aria-label="Tour stops">

@@ -1,3 +1,4 @@
+import forwardIcon from '../../../icons/build/forward.svg?raw'
 import * as THREE from 'three'
 
 // The paper faces of the evidence wall: index cards, notes, photo prints, photo captions and
@@ -346,7 +347,16 @@ export function drawListNote(anisotropy) {
     wrap(ctx, 'Every project in one column, with the older and smaller things.', w - 100, 4).forEach((line, k) => ctx.fillText(line, 48, 290 + k * 50))
     ctx.fillStyle = BROWN
     ctx.font = `500 30px ${MONO}`
-    ctx.fillText('OPEN THE LIST →', 48, h - 52)
+    ctx.fillText('OPEN THE LIST', 48, h - 52)
+    ctx.save()
+    ctx.translate(58 + ctx.measureText('OPEN THE LIST').width, h - 75)
+    ctx.strokeStyle = BROWN
+    ctx.lineWidth = 2
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    const arrow = new DOMParser().parseFromString(forwardIcon, 'image/svg+xml')
+    ctx.stroke(new Path2D(arrow.querySelector('path').getAttribute('d')))
+    ctx.restore()
     const texture = new THREE.CanvasTexture(canvas)
     texture.colorSpace = THREE.SRGBColorSpace
     texture.flipY = false

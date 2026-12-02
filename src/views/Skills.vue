@@ -4,7 +4,7 @@
             <template #top>
                 <header class="sky-head">
                     <router-link to="/" class="sky-back" aria-label="Back to the aerie" @pointerdown.stop>
-                        <span aria-hidden="true" class="sky-arrow">&larr;</span> back<span class="sky-back-more"> to the aerie</span>
+                        <span aria-hidden="true" class="sky-arrow"><span class="ki ki-back" aria-hidden="true"></span></span> back<span class="sky-back-more"> to the aerie</span>
                     </router-link>
                     <p class="label sky-kicker">04 / skills</p>
                     <h1 class="font-slab sky-heading">Star chart</h1>

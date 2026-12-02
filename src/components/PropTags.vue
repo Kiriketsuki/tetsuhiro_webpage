@@ -229,7 +229,13 @@ html.prop-hover body {
 }
 
 .prop-verb::after {
-    content: ' \2192';
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.12em;
+    background: currentColor;
+    mask: url('../../icons/build/forward.svg') center / contain no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {

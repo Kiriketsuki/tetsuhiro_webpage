@@ -73,7 +73,7 @@
                     <li v-for="item in archive" :key="item.title">
                         <router-link v-if="item.to" :to="item.to" class="line-title text-link">{{ item.title }}</router-link>
                         <a v-else-if="item.href" :href="item.href" target="_blank" rel="noopener" class="line-title text-link">
-                            {{ item.title }} <span aria-hidden="true">↗</span>
+                            {{ item.title }} <span aria-hidden="true"><span class="ki ki-external" aria-hidden="true"></span></span>
                         </a>
                         <span v-else class="line-title">{{ item.title }}</span>
                         <span class="line-year">{{ item.year }}</span>

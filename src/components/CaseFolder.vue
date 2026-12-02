@@ -152,7 +152,7 @@ watch(() => props.id, arrive)
         </nav>
 
         <button type="button" class="case-close" @click="emit('close')">
-            <span aria-hidden="true">&larr;</span> Back to the wall <kbd aria-hidden="true">Esc</kbd>
+            <span aria-hidden="true"><span class="ki ki-back" aria-hidden="true"></span></span> Back to the wall <kbd aria-hidden="true">Esc</kbd>
         </button>
 
         <div :key="id" class="case-pages">
@@ -168,9 +168,9 @@ watch(() => props.id, arrive)
                         </figure>
                     </div>
                     <div v-if="prints.length > 1" class="print-steps">
-                        <button type="button" class="step" aria-label="Previous screenshot" @click="show(index - 1)">&lsaquo;</button>
+                        <button type="button" class="step" aria-label="Previous screenshot" @click="show(index - 1)"><span class="ki ki-previous" aria-hidden="true"></span></button>
                         <span class="count" aria-live="polite">{{ index + 1 }} / {{ prints.length }}</span>
-                        <button type="button" class="step" aria-label="Next screenshot" @click="show(index + 1)">&rsaquo;</button>
+                        <button type="button" class="step" aria-label="Next screenshot" @click="show(index + 1)"><span class="ki ki-next" aria-hidden="true"></span></button>
                     </div>
                     <div v-if="prints.length > 1" class="thumbs">
                         <button
@@ -216,10 +216,10 @@ watch(() => props.id, arrive)
     >
         <img :src="prints[box].src" :alt="prints[box].alt" />
         <p class="lightbox-caption">{{ prints[box].alt }} <span>{{ box + 1 }} / {{ prints.length }}</span></p>
-        <button ref="boxClose" type="button" class="lightbox-close" aria-label="Close the screenshot" @click="closeBox">&times;</button>
+        <button ref="boxClose" type="button" class="lightbox-close" aria-label="Close the screenshot" @click="closeBox"><span class="ki ki-close" aria-hidden="true"></span></button>
         <template v-if="prints.length > 1">
-            <button type="button" class="lightbox-step prev" aria-label="Previous screenshot" @click="step(-1)">&lsaquo;</button>
-            <button type="button" class="lightbox-step next" aria-label="Next screenshot" @click="step(1)">&rsaquo;</button>
+            <button type="button" class="lightbox-step prev" aria-label="Previous screenshot" @click="step(-1)"><span class="ki ki-previous" aria-hidden="true"></span></button>
+            <button type="button" class="lightbox-step next" aria-label="Next screenshot" @click="step(1)"><span class="ki ki-next" aria-hidden="true"></span></button>
         </template>
     </div>
 </template>

@@ -1,3 +1,4 @@
+import closeIcon from '../../../icons/build/close.svg?raw'
 import * as THREE from 'three'
 import { skills, branchOf, PALETTE } from '../../data/skills.js'
 import { notes } from '../../data/skill-notes.js'
@@ -148,7 +149,8 @@ export function createSkyOverlay({ parent, titles, chartOf, onPick }) {
         badge.setAttribute('aria-hidden', 'true')
         const heading = element('h3', 'sky-card-name', skill.name)
         heading.id = 'sky-card-name'
-        const close = element('button', 'sky-close', '×')
+        const close = element('button', 'sky-close')
+        close.innerHTML = closeIcon
         close.type = 'button'
         close.setAttribute('aria-label', `Close ${skill.name}`)
         close.addEventListener('click', closeCard)
@@ -157,7 +159,11 @@ export function createSkyOverlay({ parent, titles, chartOf, onPick }) {
         const legend = element('span', 'frame-legend', `${chart.name} · ${branchOf(skill)?.label ?? ''}`)
         const parentSkill = skills.find((s) => s.id === skill.parent)
         card.replaceChildren(legend, close, head, element('p', 'sky-card-note', notes[id] ?? ''))
-        if (parentSkill) card.append(element('p', 'sky-card-parent', `✦ Grew out of ${parentSkill.name}`))
+        if (parentSkill) {
+            const parent = element('p', 'sky-card-parent', ` Grew out of ${parentSkill.name}`)
+            parent.prepend(element('span', 'ki ki-star'))
+            card.append(parent)
+        }
         card.style.setProperty('--frame', color)
         // Restarts the entrance, so a second star's card arrives the same way.
         card.classList.remove('arrive')
@@ -169,7 +175,9 @@ export function createSkyOverlay({ parent, titles, chartOf, onPick }) {
         if (fromKeyboard) close.focus({ preventScroll: true })
         loadIcons()
             .then(({ iconOf, logoColor }) => {
-                if (open === id) badge.append(logo(iconOf(skill), logoColor(skill)))
+                if (open !== id) return
+                const brand = iconOf(skill)
+                badge.append(brand ? logo(brand, logoColor(skill)) : element('span', 'ki ki-star'))
             })
             .catch(() => {
                 // The card reads fine without its logo.
